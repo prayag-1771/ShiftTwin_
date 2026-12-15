@@ -1,0 +1,14 @@
+# Optional. Gives you the PostgreSQL that production uses:
+#   docker compose up -d
+#   DATABASE_URL=postgresql://shifttwin:shifttwin@localhost:5432/shifttwin
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: shifttwin
+      POSTGRES_PASSWORD: shifttwin
+      POSTGRES_DB: shifttwin
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [db:/var/lib/postgresql/data]
+volumes:
+  db:

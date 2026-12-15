@@ -1,0 +1,86 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [contracts, engine, vision, advisor, api]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: "*/pyproject.toml"
+      - run: pip install -e "contracts[dev]" -e "engine[dev]" -e "vision[dev]" -e "advisor[dev]" -e "api[dev]"
+      - run: pytest -q ${{ matrix.module }}
+
+  # The same container that goes online, with the same kind of database.
+  container:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t shifttwin-api .
+      - name: CCTV libraries load
+        run: docker run --rm shifttwin-api python -c "import cv2, mediapipe; print(cv2.__version__, mediapipe.__version__)"
+      # An empty room: nobody to find, but the pose model has to load and run.
+      - name: Reads a clip with no internet
+        run: |
+          docker run --rm --network none shifttwin-api python -c "
+          import cv2, numpy
+          from pathlib import Path
+          from shifttwin_vision.landmarks import read_video
+          clip = cv2.VideoWriter('/tmp/room.avi', cv2.VideoWriter_fourcc(*'MJPG'), 15, (640, 360))
+          for _ in range(30): clip.write(numpy.full((360, 640, 3), 90, numpy.uint8))
+          clip.release()
+          assert read_video(Path('/tmp/room.avi')) == []"
+      - name: Scores a station with 1 CPU and 2 GB
+        run: |
+          docker run -d --name api --network host --cpus 1 --memory 2g -e PORT=8090 \
+            -e DATABASE_URL=postgresql://postgres:test@localhost:5432/postgres shifttwin-api
+          curl --retry 30 --retry-delay 1 --retry-all-errors -fsS localhost:8090/health
+          curl -fsS -X POST localhost:8090/stations/bin-pick/optimise -o answer.json
+          python3 -c "
+          import json
+          result = json.load(open('answer.json'))['result']
+          assert result['source'] == 'engine'
+          print('::notice::%.1f s for %d layouts' % (result['seconds'], result['layouts_tested']))"
+          echo "::notice::Image $(docker image inspect shifttwin-api --format '{{.Size}}' | numfmt --to=si), memory in use $(docker stats --no-stream --format '{{.MemUsage}}' api)"
+      - if: failure()
+        run: docker logs api
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      # Fails when the contract changed and the site's copy of it did not.
+      - run: npm run contracts && git diff --exit-code src/contracts
+      - run: npm run lint
+      - run: npm run build
