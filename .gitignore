@@ -1,0 +1,43 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# node
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# local data
+*.db
+uploads/
+datasets/
+*.task
+
+# People appear in these. Keep them on the shared drive, never in a public repo.
+*.mp4
+*.mov
+*.webm
+*.avi
+*.mkv
+*.dav
+*.pptx
+
+# editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Team notes that should not be public
+/private/

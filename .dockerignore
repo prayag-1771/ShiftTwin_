@@ -1,0 +1,13 @@
+# Everything stays out except the five Python packages.
+*
+!contracts
+!engine
+!vision
+!advisor
+!api
+**/tests
+**/__pycache__
+**/*.egg-info
+**/.env
+**/.env.*
+**/*.db
