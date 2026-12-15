@@ -1,0 +1,14 @@
+{
+ "name": "Bin pick",
+ "load_kg": 13,
+ "lifts_per_hour": 95,
+ "shift_hours": 8,
+ "grip": "fair",
+ "layout": {
+  "pick_height_cm": 35,
+  "pick_distance_cm": 50,
+  "place_height_cm": 80,
+  "place_distance_cm": 44,
+  "turn_deg": 60
+ }
+}

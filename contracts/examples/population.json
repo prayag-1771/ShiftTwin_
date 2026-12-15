@@ -1,0 +1,17 @@
+[
+ {
+  "label": "Shorter",
+  "stature_cm": 150,
+  "mass_kg": 48
+ },
+ {
+  "label": "Middle",
+  "stature_cm": 164,
+  "mass_kg": 62
+ },
+ {
+  "label": "Taller",
+  "stature_cm": 180,
+  "mass_kg": 80
+ }
+]

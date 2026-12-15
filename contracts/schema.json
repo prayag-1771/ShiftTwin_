@@ -1,0 +1,1766 @@
+{
+  "$defs": {
+    "Advice": {
+      "additionalProperties": false,
+      "properties": {
+        "headline": {
+          "title": "Headline",
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Steps",
+          "type": "array"
+        },
+        "why": {
+          "title": "Why",
+          "type": "string"
+        },
+        "caveats": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caveats",
+          "type": "array"
+        },
+        "language": {
+          "$ref": "#/$defs/Language"
+        },
+        "written_by": {
+          "enum": [
+            "sample",
+            "rules",
+            "model"
+          ],
+          "title": "Written By",
+          "type": "string"
+        }
+      },
+      "required": [
+        "headline",
+        "steps",
+        "why",
+        "caveats",
+        "language",
+        "written_by"
+      ],
+      "title": "Advice",
+      "type": "object"
+    },
+    "AdviceRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "task": {
+          "$ref": "#/$defs/LiftTask"
+        },
+        "result": {
+          "$ref": "#/$defs/OptimiseResult"
+        },
+        "language": {
+          "$ref": "#/$defs/Language",
+          "default": "en"
+        }
+      },
+      "required": [
+        "task",
+        "result"
+      ],
+      "title": "AdviceRequest",
+      "type": "object"
+    },
+    "AssessRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "task": {
+          "$ref": "#/$defs/LiftTask"
+        },
+        "population": {
+          "items": {
+            "$ref": "#/$defs/Worker"
+          },
+          "minItems": 1,
+          "title": "Population",
+          "type": "array"
+        }
+      },
+      "required": [
+        "task",
+        "population"
+      ],
+      "title": "AssessRequest",
+      "type": "object"
+    },
+    "Assessment": {
+      "additionalProperties": false,
+      "properties": {
+        "layout": {
+          "$ref": "#/$defs/Layout"
+        },
+        "niosh": {
+          "$ref": "#/$defs/Niosh"
+        },
+        "workers": {
+          "items": {
+            "$ref": "#/$defs/WorkerAssessment"
+          },
+          "minItems": 1,
+          "title": "Workers",
+          "type": "array"
+        },
+        "worst_worker": {
+          "description": "Label of the worker with the most damage",
+          "title": "Worst Worker",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "sample",
+            "engine"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "layout",
+        "niosh",
+        "workers",
+        "worst_worker",
+        "source"
+      ],
+      "title": "Assessment",
+      "type": "object"
+    },
+    "Candidate": {
+      "additionalProperties": false,
+      "properties": {
+        "layout": {
+          "$ref": "#/$defs/Layout"
+        },
+        "lifting_index": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lifting Index"
+        },
+        "damage": {
+          "description": "For the worst-off worker",
+          "minimum": 0,
+          "title": "Damage",
+          "type": "number"
+        },
+        "effort": {
+          "description": "How much of the station has to move. 0 changes nothing.",
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Effort",
+          "type": "number"
+        },
+        "on_front": {
+          "description": "True when no other layout is both safer and less effort",
+          "title": "On Front",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "layout",
+        "lifting_index",
+        "damage",
+        "effort",
+        "on_front"
+      ],
+      "title": "Candidate",
+      "type": "object"
+    },
+    "Carry": {
+      "additionalProperties": false,
+      "description": "A load in someone's hands, between two moments in a clip.",
+      "properties": {
+        "pick": {
+          "minimum": 0,
+          "title": "Pick",
+          "type": "number"
+        },
+        "place": {
+          "minimum": 0,
+          "title": "Place",
+          "type": "number"
+        }
+      },
+      "required": [
+        "pick",
+        "place"
+      ],
+      "title": "Carry",
+      "type": "object"
+    },
+    "Clip": {
+      "additionalProperties": false,
+      "description": "What we keep of a CCTV clip: how the joints moved, and never the footage.",
+      "properties": {
+        "people": {
+          "items": {
+            "$ref": "#/$defs/Movement"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "People",
+          "type": "array"
+        },
+        "lift_by": {
+          "description": "Label of the person whose lift the station's own `task` is",
+          "title": "Lift By",
+          "type": "string"
+        }
+      },
+      "required": [
+        "people",
+        "lift_by"
+      ],
+      "title": "Clip",
+      "type": "object"
+    },
+    "Grip": {
+      "enum": [
+        "good",
+        "fair",
+        "poor"
+      ],
+      "title": "Grip",
+      "type": "string"
+    },
+    "Joint": {
+      "enum": [
+        "head",
+        "neck",
+        "pelvis",
+        "l5s1",
+        "shoulder_l",
+        "shoulder_r",
+        "elbow_l",
+        "elbow_r",
+        "wrist_l",
+        "wrist_r",
+        "hand_l",
+        "hand_r",
+        "hip_l",
+        "hip_r",
+        "knee_l",
+        "knee_r",
+        "ankle_l",
+        "ankle_r"
+      ],
+      "title": "Joint",
+      "type": "string"
+    },
+    "Keyframe": {
+      "additionalProperties": false,
+      "properties": {
+        "phase": {
+          "enum": [
+            "stand",
+            "pick",
+            "lift",
+            "place"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "at": {
+          "description": "Position in one lift cycle, 0 to 1",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "At",
+          "type": "number"
+        },
+        "holding": {
+          "title": "Holding",
+          "type": "boolean"
+        },
+        "joints": {
+          "additionalProperties": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/Joint"
+          },
+          "title": "Joints",
+          "type": "object"
+        }
+      },
+      "required": [
+        "phase",
+        "at",
+        "holding",
+        "joints"
+      ],
+      "title": "Keyframe",
+      "type": "object"
+    },
+    "Language": {
+      "enum": [
+        "en",
+        "hi"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "Layout": {
+      "additionalProperties": false,
+      "description": "The five numbers that describe a lifting station. The optimiser may\nchange these and nothing else.\n\nturn_deg is how far the trunk twists away from the hips while placing. It is\nnot the angle between the two surfaces: a worker who steps round to face the\nplace point has almost none.",
+      "properties": {
+        "pick_height_cm": {
+          "maximum": 220,
+          "minimum": 0,
+          "title": "Pick Height Cm",
+          "type": "number"
+        },
+        "pick_distance_cm": {
+          "maximum": 120,
+          "minimum": 15,
+          "title": "Pick Distance Cm",
+          "type": "number"
+        },
+        "place_height_cm": {
+          "maximum": 220,
+          "minimum": 0,
+          "title": "Place Height Cm",
+          "type": "number"
+        },
+        "place_distance_cm": {
+          "maximum": 120,
+          "minimum": 15,
+          "title": "Place Distance Cm",
+          "type": "number"
+        },
+        "turn_deg": {
+          "maximum": 180,
+          "minimum": 0,
+          "title": "Turn Deg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "pick_height_cm",
+        "pick_distance_cm",
+        "place_height_cm",
+        "place_distance_cm",
+        "turn_deg"
+      ],
+      "title": "Layout",
+      "type": "object"
+    },
+    "LayoutChange": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "enum": [
+            "pick_height_cm",
+            "pick_distance_cm",
+            "place_height_cm",
+            "place_distance_cm",
+            "turn_deg"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "before": {
+          "title": "Before",
+          "type": "number"
+        },
+        "after": {
+          "title": "After",
+          "type": "number"
+        }
+      },
+      "required": [
+        "field",
+        "before",
+        "after"
+      ],
+      "title": "LayoutChange",
+      "type": "object"
+    },
+    "LayoutLimits": {
+      "additionalProperties": false,
+      "description": "What the site allows. A missing field means the engine's default range.\nTo fix a value in place, set min equal to max.",
+      "properties": {
+        "pick_height_cm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "pick_distance_cm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "place_height_cm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "place_distance_cm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "turn_deg": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "LayoutLimits",
+      "type": "object"
+    },
+    "LiftTask": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "load_kg": {
+          "exclusiveMinimum": 0,
+          "title": "Load Kg",
+          "type": "number"
+        },
+        "lifts_per_hour": {
+          "exclusiveMinimum": 0,
+          "title": "Lifts Per Hour",
+          "type": "number"
+        },
+        "shift_hours": {
+          "exclusiveMinimum": 0,
+          "maximum": 12,
+          "title": "Shift Hours",
+          "type": "number"
+        },
+        "grip": {
+          "$ref": "#/$defs/Grip",
+          "default": "fair"
+        },
+        "layout": {
+          "$ref": "#/$defs/Layout"
+        }
+      },
+      "required": [
+        "name",
+        "load_kg",
+        "lifts_per_hour",
+        "shift_hours",
+        "layout"
+      ],
+      "title": "LiftTask",
+      "type": "object"
+    },
+    "LimitsRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "task": {
+          "$ref": "#/$defs/LiftTask"
+        }
+      },
+      "required": [
+        "text",
+        "task"
+      ],
+      "title": "LimitsRequest",
+      "type": "object"
+    },
+    "Measured": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "confidence"
+      ],
+      "title": "Measured",
+      "type": "object"
+    },
+    "Movement": {
+      "additionalProperties": false,
+      "description": "How one person moved, to replay a clip in 3D. Everyone from one clip shares\none room: x to the right of the picture, y up from the floor, z towards the\ncamera, all in whole centimetres.",
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "stature_cm": {
+          "title": "Stature Cm",
+          "type": "number"
+        },
+        "seconds": {
+          "items": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "title": "Seconds",
+          "type": "array"
+        },
+        "points": {
+          "description": "For each moment, x, y, z of every joint in the order of `Joint`",
+          "items": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "title": "Points",
+          "type": "array"
+        },
+        "carries": {
+          "items": {
+            "$ref": "#/$defs/Carry"
+          },
+          "title": "Carries",
+          "type": "array"
+        }
+      },
+      "required": [
+        "label",
+        "stature_cm",
+        "seconds",
+        "points",
+        "carries"
+      ],
+      "title": "Movement",
+      "type": "object"
+    },
+    "Niosh": {
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "$ref": "#/$defs/NioshPoint"
+        },
+        "destination": {
+          "$ref": "#/$defs/NioshPoint"
+        },
+        "lifting_index": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Load over the lower of the two weight limits. None when the lift is outside what the equation covers, which is never a pass.",
+          "title": "Lifting Index"
+        }
+      },
+      "required": [
+        "origin",
+        "destination",
+        "lifting_index"
+      ],
+      "title": "Niosh",
+      "type": "object"
+    },
+    "NioshPoint": {
+      "additionalProperties": false,
+      "description": "The revised NIOSH lifting equation at one end of the lift.",
+      "properties": {
+        "hm": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Hm",
+          "type": "number"
+        },
+        "vm": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Vm",
+          "type": "number"
+        },
+        "dm": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Dm",
+          "type": "number"
+        },
+        "am": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Am",
+          "type": "number"
+        },
+        "fm": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Fm",
+          "type": "number"
+        },
+        "cm": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Cm",
+          "type": "number"
+        },
+        "rwl_kg": {
+          "minimum": 0,
+          "title": "Rwl Kg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "hm",
+        "vm",
+        "dm",
+        "am",
+        "fm",
+        "cm",
+        "rwl_kg"
+      ],
+      "title": "NioshPoint",
+      "type": "object"
+    },
+    "OptimiseRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "task": {
+          "$ref": "#/$defs/LiftTask"
+        },
+        "population": {
+          "items": {
+            "$ref": "#/$defs/Worker"
+          },
+          "minItems": 1,
+          "title": "Population",
+          "type": "array"
+        },
+        "limits": {
+          "$ref": "#/$defs/LayoutLimits",
+          "default": {
+            "pick_height_cm": null,
+            "pick_distance_cm": null,
+            "place_height_cm": null,
+            "place_distance_cm": null,
+            "turn_deg": null
+          }
+        },
+        "trials": {
+          "default": 3000,
+          "maximum": 10000,
+          "minimum": 50,
+          "title": "Trials",
+          "type": "integer"
+        },
+        "seed": {
+          "default": 7,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "task",
+        "population"
+      ],
+      "title": "OptimiseRequest",
+      "type": "object"
+    },
+    "OptimiseResult": {
+      "additionalProperties": false,
+      "properties": {
+        "before": {
+          "$ref": "#/$defs/Assessment"
+        },
+        "after": {
+          "$ref": "#/$defs/Assessment"
+        },
+        "changes": {
+          "items": {
+            "$ref": "#/$defs/LayoutChange"
+          },
+          "title": "Changes",
+          "type": "array"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/Candidate"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "layouts_tested": {
+          "minimum": 0,
+          "title": "Layouts Tested",
+          "type": "integer"
+        },
+        "damage_cut_pct": {
+          "maximum": 100,
+          "title": "Damage Cut Pct",
+          "type": "number"
+        },
+        "seconds": {
+          "minimum": 0,
+          "title": "Seconds",
+          "type": "number"
+        },
+        "source": {
+          "enum": [
+            "sample",
+            "engine"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "before",
+        "after",
+        "changes",
+        "candidates",
+        "layouts_tested",
+        "damage_cut_pct",
+        "seconds",
+        "source"
+      ],
+      "title": "OptimiseResult",
+      "type": "object"
+    },
+    "ParsedLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "limits": {
+          "$ref": "#/$defs/LayoutLimits"
+        },
+        "understood": {
+          "items": {
+            "$ref": "#/$defs/Understood"
+          },
+          "title": "Understood",
+          "type": "array"
+        },
+        "not_understood": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Not Understood",
+          "type": "array"
+        },
+        "written_by": {
+          "enum": [
+            "sample",
+            "rules",
+            "model"
+          ],
+          "title": "Written By",
+          "type": "string"
+        }
+      },
+      "required": [
+        "limits",
+        "understood",
+        "not_understood",
+        "written_by"
+      ],
+      "title": "ParsedLimits",
+      "type": "object"
+    },
+    "PeopleMeasurement": {
+      "additionalProperties": false,
+      "description": "Everyone we could follow in one clip. Nobody is identified.",
+      "properties": {
+        "people": {
+          "items": {
+            "$ref": "#/$defs/PersonSeen"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "People",
+          "type": "array"
+        },
+        "warnings": {
+          "description": "About the whole clip, not one person",
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "people",
+        "warnings"
+      ],
+      "title": "PeopleMeasurement",
+      "type": "object"
+    },
+    "PersonBox": {
+      "additionalProperties": false,
+      "description": "Where someone is in the picture, as fractions of its width and height, so\nthe website can mark them on the user's own copy of the clip.",
+      "properties": {
+        "seconds": {
+          "minimum": 0,
+          "title": "Seconds",
+          "type": "number"
+        },
+        "left": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Left",
+          "type": "number"
+        },
+        "top": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Top",
+          "type": "number"
+        },
+        "right": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Right",
+          "type": "number"
+        },
+        "bottom": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Bottom",
+          "type": "number"
+        }
+      },
+      "required": [
+        "seconds",
+        "left",
+        "top",
+        "right",
+        "bottom"
+      ],
+      "title": "PersonBox",
+      "type": "object"
+    },
+    "PersonLift": {
+      "additionalProperties": false,
+      "description": "Someone else's lift at the same station, from the same clip. It is searched\nand scored on its own, like the station's `task`.",
+      "properties": {
+        "label": {
+          "description": "Who it is in the clip, such as Worker 2",
+          "title": "Label",
+          "type": "string"
+        },
+        "task": {
+          "$ref": "#/$defs/LiftTask"
+        },
+        "limits": {
+          "$ref": "#/$defs/LayoutLimits",
+          "default": {
+            "pick_height_cm": null,
+            "pick_distance_cm": null,
+            "place_height_cm": null,
+            "place_distance_cm": null,
+            "turn_deg": null
+          }
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OptimiseResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "label",
+        "task"
+      ],
+      "title": "PersonLift",
+      "type": "object"
+    },
+    "PersonSeen": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "Worker 1, 2, 3 from left to right. Never a name and never a ranking.",
+          "title": "Label",
+          "type": "string"
+        },
+        "stature_cm": {
+          "description": "The height that their distances were scaled to",
+          "title": "Stature Cm",
+          "type": "number"
+        },
+        "boxes": {
+          "description": "Two a second is plenty",
+          "items": {
+            "$ref": "#/$defs/PersonBox"
+          },
+          "title": "Boxes",
+          "type": "array"
+        },
+        "measurement": {
+          "$ref": "#/$defs/VideoMeasurement"
+        },
+        "movement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Movement"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "label",
+        "stature_cm",
+        "boxes",
+        "measurement"
+      ],
+      "title": "PersonSeen",
+      "type": "object"
+    },
+    "PoseFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "seconds": {
+          "minimum": 0,
+          "title": "Seconds",
+          "type": "number"
+        },
+        "joints": {
+          "additionalProperties": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/Joint"
+          },
+          "title": "Joints",
+          "type": "object"
+        },
+        "visibility": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Visibility",
+          "type": "number"
+        }
+      },
+      "required": [
+        "seconds",
+        "joints",
+        "visibility"
+      ],
+      "title": "PoseFrame",
+      "type": "object"
+    },
+    "PostureRequest": {
+      "additionalProperties": false,
+      "description": "One person's frames from a clip. They don't have to be lifting.",
+      "properties": {
+        "frames": {
+          "items": {
+            "$ref": "#/$defs/PoseFrame"
+          },
+          "minItems": 2,
+          "title": "Frames",
+          "type": "array"
+        },
+        "load_kg": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Load Kg",
+          "type": "number"
+        },
+        "grip": {
+          "$ref": "#/$defs/Grip",
+          "default": "good"
+        }
+      },
+      "required": [
+        "frames"
+      ],
+      "title": "PostureRequest",
+      "type": "object"
+    },
+    "PostureSample": {
+      "additionalProperties": false,
+      "properties": {
+        "seconds": {
+          "minimum": 0,
+          "title": "Seconds",
+          "type": "number"
+        },
+        "score": {
+          "maximum": 15,
+          "minimum": 1,
+          "title": "Score",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "seconds",
+        "score"
+      ],
+      "title": "PostureSample",
+      "type": "object"
+    },
+    "PostureTime": {
+      "additionalProperties": false,
+      "description": "How long someone spent at each REBA risk level. Seconds with no clear view\nare left out, and never counted as low risk.",
+      "properties": {
+        "samples": {
+          "items": {
+            "$ref": "#/$defs/PostureSample"
+          },
+          "minItems": 1,
+          "title": "Samples",
+          "type": "array"
+        },
+        "low_seconds": {
+          "description": "REBA 1 to 3",
+          "minimum": 0,
+          "title": "Low Seconds",
+          "type": "number"
+        },
+        "medium_seconds": {
+          "description": "REBA 4 to 7",
+          "minimum": 0,
+          "title": "Medium Seconds",
+          "type": "number"
+        },
+        "high_seconds": {
+          "description": "REBA 8 and above",
+          "minimum": 0,
+          "title": "High Seconds",
+          "type": "number"
+        },
+        "bent_seconds": {
+          "description": "Back bent forward more than 60 degrees",
+          "minimum": 0,
+          "title": "Bent Seconds",
+          "type": "number"
+        },
+        "arms_up_seconds": {
+          "description": "An upper arm raised above 90 degrees",
+          "minimum": 0,
+          "title": "Arms Up Seconds",
+          "type": "number"
+        },
+        "worst": {
+          "$ref": "#/$defs/PoseFrame"
+        },
+        "worst_reba": {
+          "$ref": "#/$defs/Reba"
+        }
+      },
+      "required": [
+        "samples",
+        "low_seconds",
+        "medium_seconds",
+        "high_seconds",
+        "bent_seconds",
+        "arms_up_seconds",
+        "worst",
+        "worst_reba"
+      ],
+      "title": "PostureTime",
+      "type": "object"
+    },
+    "Range": {
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "minimum": 0,
+          "title": "Min",
+          "type": "number"
+        },
+        "max": {
+          "minimum": 0,
+          "title": "Max",
+          "type": "number"
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "title": "Range",
+      "type": "object"
+    },
+    "Reba": {
+      "additionalProperties": false,
+      "properties": {
+        "score": {
+          "maximum": 15,
+          "minimum": 1,
+          "title": "Score",
+          "type": "integer"
+        },
+        "level": {
+          "enum": [
+            "negligible",
+            "low",
+            "medium",
+            "high",
+            "very high"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "neck": {
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Neck",
+          "type": "integer"
+        },
+        "trunk": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Trunk",
+          "type": "integer"
+        },
+        "legs": {
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Legs",
+          "type": "integer"
+        },
+        "upper_arm": {
+          "maximum": 6,
+          "minimum": 1,
+          "title": "Upper Arm",
+          "type": "integer"
+        },
+        "lower_arm": {
+          "maximum": 2,
+          "minimum": 1,
+          "title": "Lower Arm",
+          "type": "integer"
+        },
+        "wrist": {
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Wrist",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "score",
+        "level",
+        "neck",
+        "trunk",
+        "legs",
+        "upper_arm",
+        "lower_arm",
+        "wrist"
+      ],
+      "title": "Reba",
+      "type": "object"
+    },
+    "ReplaySample": {
+      "additionalProperties": false,
+      "properties": {
+        "hour": {
+          "minimum": 0,
+          "title": "Hour",
+          "type": "number"
+        },
+        "lifts": {
+          "minimum": 0,
+          "title": "Lifts",
+          "type": "integer"
+        },
+        "damage": {
+          "minimum": 0,
+          "title": "Damage",
+          "type": "number"
+        },
+        "risk": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Risk",
+          "type": "number"
+        }
+      },
+      "required": [
+        "hour",
+        "lifts",
+        "damage",
+        "risk"
+      ],
+      "title": "ReplaySample",
+      "type": "object"
+    },
+    "SearchUpdate": {
+      "additionalProperties": false,
+      "description": "What the search says while it runs. The first update has today's layout,\nthe last has the result, and the rest have one round of layouts each.",
+      "properties": {
+        "today": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Assessment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tested": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Tested",
+          "type": "integer"
+        },
+        "under_limits": {
+          "default": 0,
+          "description": "How many of those tested are under both limits",
+          "minimum": 0,
+          "title": "Under Limits",
+          "type": "integer"
+        },
+        "tried": {
+          "default": [],
+          "description": "Some of this round's layouts, in the order they were tried",
+          "items": {
+            "$ref": "#/$defs/TriedLayout"
+          },
+          "title": "Tried",
+          "type": "array"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OptimiseResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "problem": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Why the search stopped. Nothing comes after this.",
+          "title": "Problem"
+        }
+      },
+      "title": "SearchUpdate",
+      "type": "object"
+    },
+    "ShiftLoad": {
+      "additionalProperties": false,
+      "description": "LiFFT over a whole shift.",
+      "properties": {
+        "moment_nm": {
+          "description": "Peak load moment about L5/S1",
+          "minimum": 0,
+          "title": "Moment Nm",
+          "type": "number"
+        },
+        "lifts": {
+          "exclusiveMinimum": 0,
+          "title": "Lifts",
+          "type": "integer"
+        },
+        "damage": {
+          "description": "Cumulative damage, the daily dose",
+          "minimum": 0,
+          "title": "Damage",
+          "type": "number"
+        },
+        "risk": {
+          "description": "Probability that the job would be classed as high-risk. It is not the probability that a worker gets hurt.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Risk",
+          "type": "number"
+        }
+      },
+      "required": [
+        "moment_nm",
+        "lifts",
+        "damage",
+        "risk"
+      ],
+      "title": "ShiftLoad",
+      "type": "object"
+    },
+    "ShiftReplay": {
+      "additionalProperties": false,
+      "properties": {
+        "worker": {
+          "$ref": "#/$defs/Worker"
+        },
+        "samples": {
+          "items": {
+            "$ref": "#/$defs/ReplaySample"
+          },
+          "minItems": 2,
+          "title": "Samples",
+          "type": "array"
+        },
+        "limit_damage": {
+          "description": "Damage at which risk reaches 50%",
+          "exclusiveMinimum": 0,
+          "title": "Limit Damage",
+          "type": "number"
+        },
+        "crosses_limit_at_hour": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Crosses Limit At Hour"
+        },
+        "source": {
+          "enum": [
+            "sample",
+            "engine"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "worker",
+        "samples",
+        "limit_damage",
+        "crosses_limit_at_hour",
+        "source"
+      ],
+      "title": "ShiftReplay",
+      "type": "object"
+    },
+    "Station": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "site": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Site",
+          "type": "string"
+        },
+        "task": {
+          "$ref": "#/$defs/LiftTask"
+        },
+        "population": {
+          "items": {
+            "$ref": "#/$defs/Worker"
+          },
+          "minItems": 1,
+          "title": "Population",
+          "type": "array"
+        },
+        "limits": {
+          "$ref": "#/$defs/LayoutLimits",
+          "default": {
+            "pick_height_cm": null,
+            "pick_distance_cm": null,
+            "place_height_cm": null,
+            "place_distance_cm": null,
+            "turn_deg": null
+          }
+        },
+        "clip": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Clip"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "others": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/PersonLift"
+          },
+          "maxItems": 2,
+          "title": "Others",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OptimiseResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "name",
+        "task",
+        "population",
+        "id",
+        "created_at"
+      ],
+      "title": "Station",
+      "type": "object"
+    },
+    "StationInput": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "site": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Site",
+          "type": "string"
+        },
+        "task": {
+          "$ref": "#/$defs/LiftTask"
+        },
+        "population": {
+          "items": {
+            "$ref": "#/$defs/Worker"
+          },
+          "minItems": 1,
+          "title": "Population",
+          "type": "array"
+        },
+        "limits": {
+          "$ref": "#/$defs/LayoutLimits",
+          "default": {
+            "pick_height_cm": null,
+            "pick_distance_cm": null,
+            "place_height_cm": null,
+            "place_distance_cm": null,
+            "turn_deg": null
+          }
+        },
+        "clip": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Clip"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "others": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/PersonLift"
+          },
+          "maxItems": 2,
+          "title": "Others",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "task",
+        "population"
+      ],
+      "title": "StationInput",
+      "type": "object"
+    },
+    "TriedLayout": {
+      "additionalProperties": false,
+      "description": "One layout from the search, with the worker who has it worst.",
+      "properties": {
+        "layout": {
+          "$ref": "#/$defs/Layout"
+        },
+        "worker": {
+          "description": "Label of the worker with the most damage",
+          "title": "Worker",
+          "type": "string"
+        },
+        "lifting_index": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lifting Index"
+        },
+        "damage": {
+          "description": "For that worker",
+          "minimum": 0,
+          "title": "Damage",
+          "type": "number"
+        }
+      },
+      "required": [
+        "layout",
+        "worker",
+        "lifting_index",
+        "damage"
+      ],
+      "title": "TriedLayout",
+      "type": "object"
+    },
+    "Understood": {
+      "additionalProperties": false,
+      "properties": {
+        "phrase": {
+          "title": "Phrase",
+          "type": "string"
+        },
+        "effect": {
+          "title": "Effect",
+          "type": "string"
+        }
+      },
+      "required": [
+        "phrase",
+        "effect"
+      ],
+      "title": "Understood",
+      "type": "object"
+    },
+    "VideoMeasurement": {
+      "additionalProperties": false,
+      "description": "What one CCTV clip says about a task. Load, rate and shift length are\nnot here: a camera cannot weigh a box, and a short clip does not show a\nnormal hour. The user types those in.",
+      "properties": {
+        "pick_height_cm": {
+          "$ref": "#/$defs/Measured"
+        },
+        "pick_distance_cm": {
+          "$ref": "#/$defs/Measured"
+        },
+        "place_height_cm": {
+          "$ref": "#/$defs/Measured"
+        },
+        "place_distance_cm": {
+          "$ref": "#/$defs/Measured"
+        },
+        "turn_deg": {
+          "$ref": "#/$defs/Measured"
+        },
+        "lifts_seen": {
+          "minimum": 0,
+          "title": "Lifts Seen",
+          "type": "integer"
+        },
+        "fps": {
+          "exclusiveMinimum": 0,
+          "title": "Fps",
+          "type": "number"
+        },
+        "frames": {
+          "items": {
+            "$ref": "#/$defs/PoseFrame"
+          },
+          "title": "Frames",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "source": {
+          "enum": [
+            "sample",
+            "video"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pick_height_cm",
+        "pick_distance_cm",
+        "place_height_cm",
+        "place_distance_cm",
+        "turn_deg",
+        "lifts_seen",
+        "fps",
+        "frames",
+        "warnings",
+        "source"
+      ],
+      "title": "VideoMeasurement",
+      "type": "object"
+    },
+    "Worker": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "stature_cm": {
+          "maximum": 220,
+          "minimum": 120,
+          "title": "Stature Cm",
+          "type": "number"
+        },
+        "mass_kg": {
+          "maximum": 200,
+          "minimum": 30,
+          "title": "Mass Kg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "label",
+        "stature_cm",
+        "mass_kg"
+      ],
+      "title": "Worker",
+      "type": "object"
+    },
+    "WorkerAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "worker": {
+          "$ref": "#/$defs/Worker"
+        },
+        "reba": {
+          "$ref": "#/$defs/Reba"
+        },
+        "shift": {
+          "$ref": "#/$defs/ShiftLoad"
+        },
+        "keyframes": {
+          "items": {
+            "$ref": "#/$defs/Keyframe"
+          },
+          "minItems": 2,
+          "title": "Keyframes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "worker",
+        "reba",
+        "shift",
+        "keyframes"
+      ],
+      "title": "WorkerAssessment",
+      "type": "object"
+    }
+  },
+  "title": "ShiftTwin"
+}

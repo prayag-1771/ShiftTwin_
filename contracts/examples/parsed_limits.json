@@ -1,0 +1,24 @@
+{
+ "limits": {
+  "place_height_cm": {
+   "min": 80,
+   "max": 80
+  },
+  "pick_height_cm": {
+   "min": 20,
+   "max": 110
+  }
+ },
+ "understood": [
+  {
+   "phrase": "we can't move the conveyor",
+   "effect": "Place height stays at 80 cm"
+  },
+  {
+   "phrase": "nothing above 110 cm",
+   "effect": "Pick height is at most 110 cm"
+  }
+ ],
+ "not_understood": [],
+ "written_by": "sample"
+}
