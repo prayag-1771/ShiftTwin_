@@ -1,0 +1,10 @@
+claim,where we use it,source,link,status,note
+"Overexertion injuries cost US employers $13.07B a year","Slides 2 and 6","Liberty Mutual Workplace Safety Index 2026",https://www.businessinsurance.com/overexertion-tops-costly-workplace-injuries-in-liberty-mutual-index/,check original,"Confirmed in press coverage. Find the figure in Liberty Mutual's own report. It reflects 2023 injuries."
+"VelocityEHS uses phone video and recommends controls","Slide 4","VelocityEHS product page",https://www.ehs.com/solution/industrial-ergonomics/,check original,"Take a dated screenshot"
+"An Auckland system scores RULA, REBA and NIOSH from one video and gives recommendations","Slide 4","Zhang et al. 2026",https://doi.org/10.26686/nzjhsp.v3i4.11869,checked,"Read the abstract. Reports a mean lifting index error of 0.13."
+"LiFFT risk is the chance that a job would be classed as high-risk","Website and pitch","Zelik et al. 2022",https://doi.org/10.1016/j.apergo.2021.103619,checked,"Our equations reproduce the paper's Table 1"
+"Engineering controls rank above training and PPE","Slides 3 and 4","NIOSH hierarchy of controls",,to find,
+"A lifting index above 1.0 means raised risk","Slide 6","NIOSH Applications Manual 94-110",,to find,"Copy the exact wording"
+"How common work-related back pain is in India","Nowhere yet","",,to find,"An Indian figure next to the US one"
+"Intenseye scores REBA and RULA continuously on existing cameras","Pitch","Intenseye product page",https://www.intenseye.com/products/ergonomics,checked,"Read on 12 Dec 2026. Take a dated screenshot"
+"A commercial AI system misjudged lifting distances, which made lifts look safer than they were","Pitch, accuracy question","Virginia Tech, 2025",https://hdl.handle.net/10919/140049,checked,"Read the abstract. The side view was the most accurate. This is why the user checks every number"
