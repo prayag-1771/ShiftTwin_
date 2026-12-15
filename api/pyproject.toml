@@ -1,0 +1,20 @@
+[project]
+name = "shifttwin-api"
+version = "0.1.0"
+description = "Stores stations and joins the modules into one service"
+requires-python = ">=3.11"
+dependencies = ["shifttwin-contracts", "shifttwin-engine", "shifttwin-vision", "shifttwin-advisor", "fastapi>=0.115", "uvicorn>=0.30", "sqlalchemy>=2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+postgres = ["psycopg[binary]>=3.2"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
