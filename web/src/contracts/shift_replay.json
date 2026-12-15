@@ -1,0 +1,210 @@
+{
+ "worker": {
+  "label": "Shorter",
+  "stature_cm": 150.0,
+  "mass_kg": 48.0
+ },
+ "samples": [
+  {
+   "hour": 0.0,
+   "lifts": 0,
+   "damage": 0.0,
+   "risk": 0.0
+  },
+  {
+   "hour": 0.25,
+   "lifts": 24,
+   "damage": 0.0010362,
+   "risk": 0.2052
+  },
+  {
+   "hour": 0.5,
+   "lifts": 48,
+   "damage": 0.0020724,
+   "risk": 0.26037
+  },
+  {
+   "hour": 0.75,
+   "lifts": 71,
+   "damage": 0.0031086,
+   "risk": 0.29678
+  },
+  {
+   "hour": 1.0,
+   "lifts": 95,
+   "damage": 0.0041448,
+   "risk": 0.32432
+  },
+  {
+   "hour": 1.25,
+   "lifts": 119,
+   "damage": 0.005181,
+   "risk": 0.34657
+  },
+  {
+   "hour": 1.5,
+   "lifts": 142,
+   "damage": 0.0062171,
+   "risk": 0.36526
+  },
+  {
+   "hour": 1.75,
+   "lifts": 166,
+   "damage": 0.0072533,
+   "risk": 0.38139
+  },
+  {
+   "hour": 2.0,
+   "lifts": 190,
+   "damage": 0.0082895,
+   "risk": 0.39558
+  },
+  {
+   "hour": 2.25,
+   "lifts": 214,
+   "damage": 0.0093257,
+   "risk": 0.40824
+  },
+  {
+   "hour": 2.5,
+   "lifts": 238,
+   "damage": 0.010362,
+   "risk": 0.41968
+  },
+  {
+   "hour": 2.75,
+   "lifts": 261,
+   "damage": 0.011398,
+   "risk": 0.4301
+  },
+  {
+   "hour": 3.0,
+   "lifts": 285,
+   "damage": 0.012434,
+   "risk": 0.43966
+  },
+  {
+   "hour": 3.25,
+   "lifts": 309,
+   "damage": 0.01347,
+   "risk": 0.4485
+  },
+  {
+   "hour": 3.5,
+   "lifts": 332,
+   "damage": 0.014507,
+   "risk": 0.45671
+  },
+  {
+   "hour": 3.75,
+   "lifts": 356,
+   "damage": 0.015543,
+   "risk": 0.46438
+  },
+  {
+   "hour": 4.0,
+   "lifts": 380,
+   "damage": 0.016579,
+   "risk": 0.47157
+  },
+  {
+   "hour": 4.25,
+   "lifts": 404,
+   "damage": 0.017615,
+   "risk": 0.47833
+  },
+  {
+   "hour": 4.5,
+   "lifts": 428,
+   "damage": 0.018651,
+   "risk": 0.48471
+  },
+  {
+   "hour": 4.75,
+   "lifts": 451,
+   "damage": 0.019688,
+   "risk": 0.49076
+  },
+  {
+   "hour": 5.0,
+   "lifts": 475,
+   "damage": 0.020724,
+   "risk": 0.49649
+  },
+  {
+   "hour": 5.25,
+   "lifts": 499,
+   "damage": 0.02176,
+   "risk": 0.50195
+  },
+  {
+   "hour": 5.5,
+   "lifts": 522,
+   "damage": 0.022796,
+   "risk": 0.50715
+  },
+  {
+   "hour": 5.75,
+   "lifts": 546,
+   "damage": 0.023832,
+   "risk": 0.51212
+  },
+  {
+   "hour": 6.0,
+   "lifts": 570,
+   "damage": 0.024869,
+   "risk": 0.51687
+  },
+  {
+   "hour": 6.25,
+   "lifts": 594,
+   "damage": 0.025905,
+   "risk": 0.52143
+  },
+  {
+   "hour": 6.5,
+   "lifts": 618,
+   "damage": 0.026941,
+   "risk": 0.52581
+  },
+  {
+   "hour": 6.75,
+   "lifts": 641,
+   "damage": 0.027977,
+   "risk": 0.53002
+  },
+  {
+   "hour": 7.0,
+   "lifts": 665,
+   "damage": 0.029013,
+   "risk": 0.53407
+  },
+  {
+   "hour": 7.25,
+   "lifts": 689,
+   "damage": 0.03005,
+   "risk": 0.53797
+  },
+  {
+   "hour": 7.5,
+   "lifts": 712,
+   "damage": 0.031086,
+   "risk": 0.54174
+  },
+  {
+   "hour": 7.75,
+   "lifts": 736,
+   "damage": 0.032122,
+   "risk": 0.54538
+  },
+  {
+   "hour": 8.0,
+   "lifts": 760,
+   "damage": 0.033158,
+   "risk": 0.5489
+  }
+ ],
+ "limit_damage": 0.021384,
+ "crosses_limit_at_hour": 5.1594,
+ "source": "sample"
+}
